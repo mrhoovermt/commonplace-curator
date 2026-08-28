@@ -1,0 +1,23 @@
+{
+  "name": "commonplace-curator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Private curation tool for a commonplace book: a fresh Claude reads a candidate passage cold and answers KEEP or PASS; every reading is logged.",
+  "scripts": {
+    "dev": "wrangler dev --var LOCAL_DEV:1",
+    "dev:remote": "wrangler dev --remote --var LOCAL_DEV:1",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "check": "wrangler types && tsc --noEmit",
+    "migrate:local": "wrangler d1 migrations apply commonplace-curator --local",
+    "migrate:remote": "wrangler d1 migrations apply commonplace-curator --remote"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.122.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "wrangler": "^4.127.0"
+  }
+}

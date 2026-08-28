@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "commonplace-curator",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // The custom domain (behind Cloudflare Access) is the only way in.
+  // workers.dev and preview URLs would bypass Access, so they stay off.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "curator.jakehoover.com", "custom_domain": true }],
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "commonplace-curator",
+      "database_id": "bf4b1878-bc23-46e1-8e0a-f36828d8a173",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Everything that identifies this particular book and reader lives here.
+  // ANTHROPIC_API_KEY is a secret: `wrangler secret put ANTHROPIC_API_KEY`.
+  "vars": {
+    "BOOK_URL": "https://commonplace.jakehoover.com/entries.txt",
+    "MODEL": "claude-fable-5",
+    "TIMEZONE": "America/Denver"
+  },
+
+  "observability": { "enabled": true }
+}
